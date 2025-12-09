@@ -1,0 +1,16 @@
+langchain
+langgraph
+openai>=1.0.0
+faiss-cpu
+pymupdf
+python-docx
+python-pptx
+numpy
+pdfplumber
+chainlit
+tiktoken
+python-dotenv
+duckduckgo-search
+langchain-community
+langchain-openai
+langchain-text-splitters
