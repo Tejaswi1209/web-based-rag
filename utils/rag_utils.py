@@ -3,7 +3,6 @@ import os
 from typing import List, Dict
 from dotenv import load_dotenv
 from duckduckgo_search import DDGS
-from .embedder import query_faiss
 
 load_dotenv()
 TOP_K = int(os.getenv("RAG_TOP_K", "4"))
@@ -20,12 +19,6 @@ def ddg_search(query: str, max_results: int = 5) -> List[Dict]:
         out.append({"title": r.get("title") or "", "snippet": r.get("body") or r.get("snippet") or "", "url": r.get("url") or ""})
     return out
 
-def local_search(query: str, top_k: int = TOP_K):
-    try:
-        hits = query_faiss(query, k=top_k)
-    except Exception:
-        hits = []
-    return hits
 
 def decide_use_web(local_hits: List[Dict], threshold: float = LOCAL_THRESHOLD) -> bool:
     if not local_hits:

@@ -1,6 +1,5 @@
 # app.py
 import os
-import json
 import tempfile
 import logging
 import requests
@@ -12,8 +11,6 @@ from langchain_openai import AzureOpenAIEmbeddings
 
 import faiss
 import numpy as np
-import mimetypes
-from docx import Document as DocxDocument
 
 from utils.rag_utils import ddg_search, decide_use_web, build_prompt
 from utils.extractor import extract_text
@@ -202,7 +199,7 @@ async def on_message(message: cl.Message):
             build_faiss_index(chunks)
             await cl.Message(content=f"✅ Indexed {len(chunks)} chunks from {Path(fp).name}. You can now ask questions.").send()
 
-            # Optionally, if user included a question along with upload, answer it
+            # if user included a question along with upload, answer it
             if text:
                 await cl.Message(content="🔎 Answering your question from the newly indexed document...").send()
                 await _answer_and_reply(text)
@@ -227,7 +224,7 @@ async def on_message(message: cl.Message):
         if text:
             await cl.Message(content="🔎 Searching local KB...").send()
             local_results = search_local(text)
-            use_web = not local_results
+            use_web = decide_use_web(local_results)
             web_hits = []
             if use_web:
                 await cl.Message(content="📡 Local KB not sufficient — searching web...").send()
